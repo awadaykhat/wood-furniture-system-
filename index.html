@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WoodCraft ET · Editable Dashboard</title>
+  <title>WoodCraft ET · Editable System</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
@@ -19,7 +19,7 @@
     body{font-family:'Segoe UI',Roboto,system-ui,sans-serif;background:var(--bg);color:var(--text);height:100vh;overflow:hidden}
     .app{display:flex;height:100vh;width:100vw}
 
-    /* ── SIDEBAR ── */
+    /* SIDEBAR */
     .sidebar{width:270px;min-width:270px;background:var(--nav);color:#e4edf7;display:flex;flex-direction:column;padding:18px 14px;gap:16px;overflow-y:auto;border-right:3px solid var(--accent);z-index:20}
     .sidebar::-webkit-scrollbar{width:5px}.sidebar::-webkit-scrollbar-thumb{background:var(--accent);border-radius:10px}
     .logo{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid #253a4f}
@@ -43,7 +43,7 @@
     .side-stat .l{font-size:.68rem;opacity:.6;text-transform:uppercase}
     .side-stat .v{font-size:1.05rem;font-weight:800;color:var(--accent)}
 
-    /* ── MAIN ── */
+    /* MAIN */
     .main{flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden}
     .white-board{background:#fff;border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.03)}
     .white-board .wb-title{font-size:.75rem;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:.6px;margin-right:6px}
@@ -85,15 +85,14 @@
     .field input,.field select{padding:8px 10px;border-radius:10px;border:1px solid #cfdae8;font-size:.85rem;font-family:inherit;background:#fff}
     .field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(217,140,63,.15)}
 
-    /* ── EDITABLE TABLE ROWS ── */
-    .mat-table{width:100%;border-collapse:collapse;font-size:.8rem}
-    .mat-table th{background:#f7f9fc;padding:8px 6px;text-align:left;font-weight:700;border-bottom:2px solid var(--border);white-space:nowrap}
-    .mat-table td{padding:5px 4px;border-bottom:1px solid var(--border);vertical-align:middle}
-    .mat-table input{width:100%;padding:5px 6px;border-radius:7px;border:1px solid #cfdae8;font-size:.78rem;font-family:inherit;min-width:60px}
+    .mat-table{width:100%;border-collapse:collapse;font-size:.78rem}
+    .mat-table th{background:#f7f9fc;padding:7px 5px;text-align:left;font-weight:700;border-bottom:2px solid var(--border);white-space:nowrap}
+    .mat-table td{padding:4px 3px;border-bottom:1px solid var(--border);vertical-align:middle}
+    .mat-table input{width:100%;padding:4px 5px;border-radius:6px;border:1px solid #cfdae8;font-size:.75rem;font-family:inherit;min-width:55px}
     .mat-table input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px rgba(217,140,63,.15)}
     .mat-table input.num{text-align:right}
-    .mat-table .row-total{font-weight:700;color:var(--accent);white-space:nowrap;text-align:right;padding-right:8px}
-    .mat-table .del-btn{background:var(--danger);border:none;color:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;display:grid;place-items:center;font-size:.7rem}
+    .mat-table .row-total{font-weight:700;color:var(--accent);white-space:nowrap;text-align:right;padding-right:6px;font-size:.75rem}
+    .mat-table .del-btn{background:var(--danger);border:none;color:#fff;border-radius:7px;width:26px;height:26px;cursor:pointer;display:grid;place-items:center;font-size:.65rem}
     .mat-table .del-btn:hover{background:#a02e22}
 
     .subtotal-row{display:flex;justify-content:space-between;align-items:center;background:#f4f8ff;padding:9px 13px;border-radius:11px;margin-top:7px;border-left:4px solid var(--accent);flex-wrap:wrap;gap:8px}
@@ -126,7 +125,7 @@
 <body>
 <div class="app">
 
-  <!-- ══ SIDEBAR ══ -->
+  <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="logo">
       <div class="mark"><i class="fas fa-tree"></i></div>
@@ -134,9 +133,9 @@
     </div>
     <div class="side-label"><i class="fas fa-list"></i> Products</div>
     <div class="item-list">
-      <button class="item-btn bed active" data-product="bed"><div class="ico"><i class="fas fa-bed"></i></div><div class="txt"><h4>Bed</h4><p>Custom frame · MDF</p></div></button>
-      <button class="item-btn wardrobe" data-product="wardrobe"><div class="ico"><i class="fas fa-door-open"></i></div><div class="txt"><h4>Wardrobe</h4><p>6-door · Shelving</p></div></button>
-      <button class="item-btn china" data-product="china"><div class="ico"><i class="fas fa-utensils"></i></div><div class="txt"><h4>Shelving Cabinet</h4><p>Glass · Gold trim</p></div></button>
+      <button class="item-btn bed active" data-product="bed"><div class="ico"><i class="fas fa-bed"></i></div><div class="txt"><h4>Bed</h4><p></p></div></button>
+      <button class="item-btn wardrobe" data-product="wardrobe"><div class="ico"><i class="fas fa-door-open"></i></div><div class="txt"><h4>Wardrobe</h4><p></p></div></button>
+      <button class="item-btn china" data-product="china"><div class="ico"><i class="fas fa-utensils"></i></div><div class="txt"><h4>China Cabinet</h4><p></p></div></button>
     </div>
     <div class="side-label"><i class="fas fa-chart-line"></i> Live stats</div>
     <div class="side-stat"><span class="l">Projects</span><span class="v" id="statProjects">0</span></div>
@@ -144,7 +143,7 @@
     <div class="side-stat"><span class="l">Alarms</span><span class="v" id="statAlarms">0</span></div>
   </aside>
 
-  <!-- ══ MAIN ══ -->
+  <!-- MAIN -->
   <div class="main">
     <!-- WHITE BOARD -->
     <div class="white-board">
@@ -169,10 +168,10 @@
 
       <!-- UNIT CONVERTER -->
       <div class="card">
-        <div class="card-head"><h3><i class="fas fa-exchange-alt"></i> Unit Converter</h3><span class="muted">mm ⇄ cm ⇄ m ⇄ inch</span></div>
+        <div class="card-head"><h3><i class="fas fa-exchange-alt"></i> Unit Converter</h3><span class="muted">m ⇄ cm ⇄ mm ⇄ inch</span></div>
         <div class="converter-box">
-          <div class="field"><label>Value</label><input type="number" id="convValue" value="1800" step="0.01"></div>
-          <div class="field"><label>From</label><select id="convFrom"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">inch</option></select></div>
+          <div class="field"><label>Value</label><input type="number" id="convValue" value="1.8" step="0.01"></div>
+          <div class="field"><label>From</label><select id="convFrom"><option value="m">m</option><option value="cm">cm</option><option value="mm">mm</option><option value="in">inch</option></select></div>
           <div class="field"><label>To</label><select id="convTo"><option value="cm">cm</option><option value="mm">mm</option><option value="m">m</option><option value="in">inch</option></select></div>
           <div class="converter-result" id="convResult">180 cm</div>
         </div>
@@ -184,7 +183,7 @@
 
       <!-- GLOBAL RATES -->
       <div class="card">
-        <div class="card-head"><h3><i class="fas fa-cog"></i> Rates (editable · ETB)</h3><button class="btn btn-sm" id="resetRatesBtn"><i class="fas fa-undo-alt"></i> Reset</button></div>
+        <div class="card-head"><h3><i class="fas fa-cog"></i> Global Rates (editable · ETB)</h3><button class="btn btn-sm" id="resetRatesBtn"><i class="fas fa-undo-alt"></i> Reset</button></div>
         <div class="form-grid">
           <div class="field"><label>Paint / m²</label><input type="number" id="ratePaint" value="320" step="10"></div>
           <div class="field"><label>Hardware (fixed)</label><input type="number" id="rateHardware" value="850" step="50"></div>
@@ -197,7 +196,7 @@
       <div class="card">
         <div class="card-head"><h3><i class="fas fa-user"></i> Customer</h3></div>
         <div class="form-grid">
-          <div class="field"><label>Customer name</label><input type="text" id="custName" value="Name  of Customer"></div>
+          <div class="field"><label>Customer name</label><input type="text" id="custName" value=""></div>
           <div class="field"><label>Quantity</label><input type="number" id="qty" value="1" min="1" step="1"></div>
         </div>
       </div>
@@ -205,7 +204,7 @@
       <!-- MATERIALS BOQ -->
       <div class="card">
         <div class="card-head">
-          <h3><i class="fas fa-layer-group"></i> Materials BOQ <span class="muted" style="font-weight:400">— fully editable</span></h3>
+          <h3><i class="fas fa-layer-group"></i> Materials BOQ <span class="muted" style="font-weight:400">— all editable</span></h3>
           <div class="flex-row">
             <button class="btn btn-sm btn-accent" id="addMaterialBtn"><i class="fas fa-plus"></i> Add material</button>
             <button class="btn btn-sm btn-teal" id="calcMaterialsBtn"><i class="fas fa-calculator"></i> Calculate materials</button>
@@ -215,13 +214,14 @@
           <table class="mat-table" id="matTable">
             <thead>
               <tr>
-                <th style="min-width:150px">Material name</th>
-                <th>Width (mm)</th>
-                <th>Length (mm)</th>
-                <th>Height/thk (mm)</th>
-                <th>Pieces</th>
+                <th style="min-width:130px">Name</th>
+                <th>Width (m)</th>
+                <th>Length (m)</th>
+                <th>Qty</th>
                 <th>Area (m²)</th>
-                <th>Rate (ETB/m²)</th>
+                <th>Price (ETB/m²)</th>
+                <th>Transport</th>
+                <th>Load/Unload</th>
                 <th>Total (ETB)</th>
                 <th></th>
               </tr>
@@ -230,13 +230,13 @@
           </table>
         </div>
         <div class="subtotal-row"><span class="sl"><i class="fas fa-coins"></i> Material subtotal</span><span class="sv" id="materialSubtotal">ETB 0.00</span></div>
-        <p class="muted mt-2"><i class="fas fa-info-circle"></i> Area formula: (Width × Length) ÷ 1,000,000 × Pieces. Height is for reference (thickness).</p>
+        <p class="muted mt-2"><i class="fas fa-info-circle"></i> Area = Width (m) × Length (m) × Qty. Total = (Area × Price) + Transport + Load/Unload.</p>
       </div>
 
       <!-- LABOUR BOQ -->
       <div class="card">
         <div class="card-head">
-          <h3><i class="fas fa-hard-hat"></i> Labour BOQ <span class="muted" style="font-weight:400">— fully editable</span></h3>
+          <h3><i class="fas fa-hard-hat"></i> Labour BOQ <span class="muted" style="font-weight:400">— all editable</span></h3>
           <div class="flex-row">
             <button class="btn btn-sm btn-accent" id="addLabourBtn"><i class="fas fa-plus"></i> Add labour</button>
             <button class="btn btn-sm btn-teal" id="calcLabourBtn"><i class="fas fa-calculator"></i> Calculate labour</button>
@@ -246,10 +246,10 @@
           <table class="mat-table" id="labTable">
             <thead>
               <tr>
-                <th style="min-width:150px">Labour task / design</th>
-                <th>Width (mm)</th>
-                <th>Length (mm)</th>
-                <th>Pieces</th>
+                <th style="min-width:130px">Task / Design</th>
+                <th>Width (m)</th>
+                <th>Length (m)</th>
+                <th>Qty</th>
                 <th>Area (m²)</th>
                 <th>Rate (ETB/m²)</th>
                 <th>Total (ETB)</th>
@@ -260,7 +260,7 @@
           </table>
         </div>
         <div class="subtotal-row"><span class="sl"><i class="fas fa-coins"></i> Labour subtotal</span><span class="sv" id="labourSubtotal">ETB 0.00</span></div>
-        <p class="muted mt-2"><i class="fas fa-info-circle"></i> Area formula: (Width × Length) ÷ 1,000,000 × Pieces. Labour is paid by square metre of design created.</p>
+        <p class="muted mt-2"><i class="fas fa-info-circle"></i> Area = Width (m) × Length (m) × Qty. Total = Area × Rate.</p>
       </div>
 
       <!-- GRAND TOTAL -->
@@ -288,69 +288,18 @@
 
 <script>
 (function(){
-  // ─────────────────────────────────────────────
-  //  STATE
-  // ─────────────────────────────────────────────
+  // STATE
   let currentProduct='bed';
 
   const DEFAULT_DATA={
-    bed:{
-      materials:[
-        {name:'MDF 18mm headboard',w:1900,l:1200,h:18,pieces:1,rate:1450},
-        {name:'MDF 18mm footboard',w:1900,l:450,h:18,pieces:1,rate:1450},
-        {name:'MDF 18mm side panel',w:2100,l:300,h:18,pieces:2,rate:1450},
-        {name:'MDF 12mm decorative',w:1800,l:850,h:12,pieces:1,rate:1050},
-        {name:'MDF 6mm rear cover',w:1900,l:1200,h:6,pieces:1,rate:780},
-        {name:'Timber 50×150 main frame',w:2100,l:150,h:50,pieces:2,rate:620},
-        {name:'Timber 50×100 central beam',w:2100,l:100,h:50,pieces:1,rate:420},
-        {name:'Timber 75×75 legs',w:300,l:75,h:75,pieces:4,rate:380}
-      ],
-      labour:[
-        {task:'Cutting & assembly',w:1900,l:2100,pieces:1,rate:180},
-        {task:'Sanding & finishing',w:1900,l:1200,pieces:1,rate:180},
-        {task:'Painting / varnish',w:1900,l:1200,pieces:1,rate:180}
-      ]
-    },
-    wardrobe:{
-      materials:[
-        {name:'MDF 18mm carcass side',w:2200,l:600,h:18,pieces:2,rate:1450},
-        {name:'MDF 18mm carcass top/bottom',w:2400,l:600,h:18,pieces:2,rate:1450},
-        {name:'MDF 18mm door',w:2160,l:790,h:18,pieces:6,rate:1450},
-        {name:'MDF 18mm shelf',w:770,l:550,h:18,pieces:6,rate:1450},
-        {name:'MDF 12mm drawer side',w:450,l:150,h:12,pieces:6,rate:1050},
-        {name:'MDF 6mm back panel',w:2400,l:2200,h:6,pieces:1,rate:780}
-      ],
-      labour:[
-        {task:'Carcass cutting & assembly',w:2400,l:2200,pieces:1,rate:180},
-        {task:'Door fabrication & fitting',w:2160,l:790,pieces:6,rate:180},
-        {task:'Drawer assembly',w:770,l:200,pieces:3,rate:180},
-        {task:'Sanding & painting',w:2400,l:2200,pieces:1,rate:180}
-      ]
-    },
-    china:{
-      materials:[
-        {name:'MDF 18mm carcass',w:2400,l:500,h:18,pieces:2,rate:1450},
-        {name:'MDF 18mm top/bottom',w:2400,l:500,h:18,pieces:2,rate:1450},
-        {name:'MDF 12mm decorative',w:2400,l:300,h:12,pieces:2,rate:1050},
-        {name:'MDF 6mm back panel',w:2400,l:2200,h:6,pieces:1,rate:780},
-        {name:'Clear glass 5mm',w:2400,l:600,h:5,pieces:4,rate:1200},
-        {name:'Gold decorative trim',w:2400,l:50,h:20,pieces:4,rate:320}
-      ],
-      labour:[
-        {task:'Carcass cutting & assembly',w:2400,l:2200,pieces:1,rate:180},
-        {task:'Glass door fitting',w:2400,l:600,pieces:4,rate:180},
-        {task:'Gold trim & applique',w:2400,l:300,pieces:1,rate:180},
-        {task:'Sanding & high-gloss painting',w:2400,l:2200,pieces:1,rate:180}
-      ]
-    }
+    bed:{materials:[],labour:[]},
+    wardrobe:{materials:[],labour:[]},
+    china:{materials:[],labour:[]}
   };
 
-  // Load saved data
   let data=JSON.parse(localStorage.getItem('wcData')||'null')||DEFAULT_DATA;
 
-  // ─────────────────────────────────────────────
-  //  DOM
-  // ─────────────────────────────────────────────
+  // DOM
   const $=id=>document.getElementById(id);
   const matBody=$('matBody');
   const labBody=$('labBody');
@@ -369,19 +318,17 @@
   const reportContainer=$('reportContainer');
 
   const fmt=n=>'ETB '+Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
-  const areaM2=(w,l,pieces)=>((w||0)/1000)*((l||0)/1000)*(pieces||1);
+  const areaM2=(w,l,q)=>((w||0)*(l||0)*(q||1));
 
   function persist(){localStorage.setItem('wcData',JSON.stringify(data));}
 
-  // ─────────────────────────────────────────────
-  //  UNIT CONVERTER
-  // ─────────────────────────────────────────────
+  // UNIT CONVERTER
   const convValue=$('convValue'),convFrom=$('convFrom'),convTo=$('convTo'),convResult=$('convResult');
-  const TO_MM={mm:1,cm:10,m:1000,in:25.4};
+  const TO_M={m:1,cm:100,mm:1000,in:39.3701};
   function convertUnit(){
     const v=parseFloat(convValue.value)||0;
-    const res=(v*TO_MM[convFrom.value])/TO_MM[convTo.value];
-    convResult.textContent=res.toFixed(2)+' '+convTo.value;
+    const res=(v*TO_M[convFrom.value])/TO_M[convTo.value];
+    convResult.textContent=res.toFixed(4)+' '+convTo.value;
   }
   $('convBtn').addEventListener('click',convertUnit);
   $('convSwap').addEventListener('click',()=>{const a=convFrom.value;convFrom.value=convTo.value;convTo.value=a;convertUnit();});
@@ -389,34 +336,30 @@
   convFrom.addEventListener('change',convertUnit);
   convTo.addEventListener('change',convertUnit);
 
-  // ─────────────────────────────────────────────
-  //  MATERIALS TABLE
-  // ─────────────────────────────────────────────
+  // MATERIALS
   function renderMaterials(){
     matBody.innerHTML='';
     data[currentProduct].materials.forEach((m,i)=>{
       const tr=document.createElement('tr');
       tr.innerHTML=`
-        <td><input type="text" value="${m.name}" data-i="${i}" data-f="name"></td>
-        <td><input type="number" class="num" value="${m.w}" data-i="${i}" data-f="w" step="1"></td>
-        <td><input type="number" class="num" value="${m.l}" data-i="${i}" data-f="l" step="1"></td>
-        <td><input type="number" class="num" value="${m.h}" data-i="${i}" data-f="h" step="1"></td>
-        <td><input type="number" class="num" value="${m.pieces}" data-i="${i}" data-f="pieces" step="1" min="1"></td>
+        <td><input type="text" value="${m.name||''}" data-i="${i}" data-f="name"></td>
+        <td><input type="number" class="num" value="${m.w||0}" data-i="${i}" data-f="w" step="0.01"></td>
+        <td><input type="number" class="num" value="${m.l||0}" data-i="${i}" data-f="l" step="0.01"></td>
+        <td><input type="number" class="num" value="${m.q||0}" data-i="${i}" data-f="q" step="1" min="1"></td>
         <td class="row-total" data-area="${i}">0.00</td>
-        <td><input type="number" class="num" value="${m.rate}" data-i="${i}" data-f="rate" step="10"></td>
+        <td><input type="number" class="num" value="${m.price||0}" data-i="${i}" data-f="price" step="10"></td>
+        <td><input type="number" class="num" value="${m.transport||0}" data-i="${i}" data-f="transport" step="10"></td>
+        <td><input type="number" class="num" value="${m.load||0}" data-i="${i}" data-f="load" step="10"></td>
         <td class="row-total" data-total="${i}">0.00</td>
         <td><button class="del-btn" data-del-mat="${i}"><i class="fas fa-trash"></i></button></td>
       `;
       matBody.appendChild(tr);
     });
-    // Events
     matBody.querySelectorAll('input').forEach(inp=>{
       inp.addEventListener('input',()=>{
         const i=+inp.dataset.i,f=inp.dataset.f;
-        const val=inp.type==='number'?parseFloat(inp.value)||0:inp.value;
-        data[currentProduct].materials[i][f]=val;
-        persist();
-        calcMaterials();
+        data[currentProduct].materials[i][f]=inp.type==='number'?(parseFloat(inp.value)||0):inp.value;
+        persist();calcMaterials();
       });
     });
     matBody.querySelectorAll('[data-del-mat]').forEach(btn=>{
@@ -431,38 +374,36 @@
   function calcMaterials(){
     let total=0;
     data[currentProduct].materials.forEach((m,i)=>{
-      const area=areaM2(m.w,m.l,m.pieces);
-      const lineTotal=area*(m.rate||0);
+      const area=areaM2(m.w,m.l,m.q);
+      const lineTotal=(area*(m.price||0))+(m.transport||0)+(m.load||0);
       total+=lineTotal;
-      const areaCell=matBody.querySelector(`[data-area="${i}"]`);
-      const totalCell=matBody.querySelector(`[data-total="${i}"]`);
-      if(areaCell)areaCell.textContent=area.toFixed(2);
-      if(totalCell)totalCell.textContent=fmt(lineTotal);
+      const aCell=matBody.querySelector(`[data-area="${i}"]`);
+      const tCell=matBody.querySelector(`[data-total="${i}"]`);
+      if(aCell)aCell.textContent=area.toFixed(2);
+      if(tCell)tCell.textContent=fmt(lineTotal);
     });
     materialSubtotal.textContent=fmt(total);
     return total;
   }
 
   $('addMaterialBtn').addEventListener('click',()=>{
-    data[currentProduct].materials.push({name:'New material',w:1000,l:1000,h:18,pieces:1,rate:1000});
+    data[currentProduct].materials.push({name:'',w:0,l:0,q:1,price:0,transport:0,load:0});
     persist();renderMaterials();calcMaterials();calcGrand();
   });
   $('calcMaterialsBtn').addEventListener('click',()=>{calcMaterials();calcGrand();});
 
-  // ─────────────────────────────────────────────
-  //  LABOUR TABLE
-  // ─────────────────────────────────────────────
+  // LABOUR
   function renderLabour(){
     labBody.innerHTML='';
     data[currentProduct].labour.forEach((l,i)=>{
       const tr=document.createElement('tr');
       tr.innerHTML=`
-        <td><input type="text" value="${l.task}" data-i="${i}" data-f="task"></td>
-        <td><input type="number" class="num" value="${l.w}" data-i="${i}" data-f="w" step="1"></td>
-        <td><input type="number" class="num" value="${l.l}" data-i="${i}" data-f="l" step="1"></td>
-        <td><input type="number" class="num" value="${l.pieces}" data-i="${i}" data-f="pieces" step="1" min="1"></td>
+        <td><input type="text" value="${l.task||''}" data-i="${i}" data-f="task"></td>
+        <td><input type="number" class="num" value="${l.w||0}" data-i="${i}" data-f="w" step="0.01"></td>
+        <td><input type="number" class="num" value="${l.l||0}" data-i="${i}" data-f="l" step="0.01"></td>
+        <td><input type="number" class="num" value="${l.q||0}" data-i="${i}" data-f="q" step="1" min="1"></td>
         <td class="row-total" data-larea="${i}">0.00</td>
-        <td><input type="number" class="num" value="${l.rate}" data-i="${i}" data-f="rate" step="10"></td>
+        <td><input type="number" class="num" value="${l.rate||0}" data-i="${i}" data-f="rate" step="10"></td>
         <td class="row-total" data-ltotal="${i}">0.00</td>
         <td><button class="del-btn" data-del-lab="${i}"><i class="fas fa-trash"></i></button></td>
       `;
@@ -471,10 +412,8 @@
     labBody.querySelectorAll('input').forEach(inp=>{
       inp.addEventListener('input',()=>{
         const i=+inp.dataset.i,f=inp.dataset.f;
-        const val=inp.type==='number'?parseFloat(inp.value)||0:inp.value;
-        data[currentProduct].labour[i][f]=val;
-        persist();
-        calcLabour();
+        data[currentProduct].labour[i][f]=inp.type==='number'?(parseFloat(inp.value)||0):inp.value;
+        persist();calcLabour();
       });
     });
     labBody.querySelectorAll('[data-del-lab]').forEach(btn=>{
@@ -489,7 +428,7 @@
   function calcLabour(){
     let total=0;
     data[currentProduct].labour.forEach((l,i)=>{
-      const area=areaM2(l.w,l.l,l.pieces);
+      const area=areaM2(l.w,l.l,l.q);
       const lineTotal=area*(l.rate||0);
       total+=lineTotal;
       const aCell=labBody.querySelector(`[data-larea="${i}"]`);
@@ -502,14 +441,12 @@
   }
 
   $('addLabourBtn').addEventListener('click',()=>{
-    data[currentProduct].labour.push({task:'New task',w:1000,l:1000,pieces:1,rate:180});
+    data[currentProduct].labour.push({task:'',w:0,l:0,q:1,rate:0});
     persist();renderLabour();calcLabour();calcGrand();
   });
   $('calcLabourBtn').addEventListener('click',()=>{calcLabour();calcGrand();});
 
-  // ─────────────────────────────────────────────
-  //  GRAND TOTAL
-  // ─────────────────────────────────────────────
+  // GRAND TOTAL
   function calcGrand(){
     const matTotal=calcMaterials();
     const labTotal=calcLabour();
@@ -517,9 +454,8 @@
     const hardware=parseFloat(rateHardware.value)||0;
     const q=parseFloat(qty.value)||1;
 
-    // Total panel area from materials
     let totalArea=0;
-    data[currentProduct].materials.forEach(m=>{totalArea+=areaM2(m.w,m.l,m.pieces);});
+    data[currentProduct].materials.forEach(m=>{totalArea+=areaM2(m.w,m.l,m.q);});
     const paintCost=totalArea*paint*q;
     const subtotal=(matTotal+labTotal+hardware+paintCost)*q;
     const ohPct=parseFloat(rateOverhead.value)||0;
@@ -536,9 +472,8 @@
     `;
     sbInfo.textContent=`Last calc: ${fmt(total)} · ${currentProduct.toUpperCase()}`;
 
-    // Save log
     const log=JSON.parse(localStorage.getItem('wcLog')||'[]');
-    log.push({date:new Date().toISOString(),customer:custName.value||'Unnamed',product:currentProduct,total,qty:q});
+    log.push({date:new Date().toISOString(),customer:custName.value||'',product:currentProduct,total,qty:q});
     localStorage.setItem('wcLog',JSON.stringify(log));
     updateStats();
     return total;
@@ -547,9 +482,7 @@
   $('calcGrandBtn').addEventListener('click',calcGrand);
   $('sbCalc').addEventListener('click',calcGrand);
 
-  // ─────────────────────────────────────────────
-  //  PRODUCT SWITCHING
-  // ─────────────────────────────────────────────
+  // PRODUCT SWITCHING
   function setProduct(p){
     currentProduct=p;
     document.querySelectorAll('.item-btn').forEach(b=>b.classList.toggle('active',b.dataset.product===p));
@@ -561,9 +494,7 @@
   document.querySelectorAll('.item-btn').forEach(b=>b.addEventListener('click',()=>setProduct(b.dataset.product)));
   document.querySelectorAll('.wb-card').forEach(b=>b.addEventListener('click',()=>setProduct(b.dataset.product)));
 
-  // ─────────────────────────────────────────────
-  //  STATS
-  // ─────────────────────────────────────────────
+  // STATS
   function updateStats(){
     const log=JSON.parse(localStorage.getItem('wcLog')||'[]');
     $('statProjects').textContent=log.length;
@@ -573,24 +504,13 @@
     $('statAlarms').textContent=alarms;
   }
 
-  // ─────────────────────────────────────────────
-  //  RESET RATES
-  // ─────────────────────────────────────────────
+  // RESET RATES
   $('resetRatesBtn').addEventListener('click',()=>{
     ratePaint.value=320;rateHardware.value=850;rateOverhead.value=12;rateProfit.value=18;
   });
 
-  // ─────────────────────────────────────────────
-  //  SCHEDULE
-  // ─────────────────────────────────────────────
+  // SCHEDULE
   let schedules=JSON.parse(localStorage.getItem('wcSchedules')||'[]');
-  if(schedules.length===0){
-    schedules=[
-      {id:1,customer:'Abebe Kebede',datetime:'2025-04-10T14:30',note:'Bed delivery',alarm:false},
-      {id:2,customer:'Tigist Haile',datetime:'2025-04-12T10:00',note:'Wardrobe measure',alarm:false}
-    ];
-    localStorage.setItem('wcSchedules',JSON.stringify(schedules));
-  }
   function saveSchedules(){localStorage.setItem('wcSchedules',JSON.stringify(schedules));}
   function renderSchedules(){
     scheduleContainer.innerHTML='';
@@ -611,8 +531,8 @@
     });
   }
   $('addScheduleBtn').addEventListener('click',()=>{
-    const c=prompt('Customer name:','New customer');if(!c)return;
-    const dt=prompt('Date & time (YYYY-MM-DDTHH:MM):','2025-04-15T09:00');if(!dt)return;
+    const c=prompt('Customer name:','');if(!c)return;
+    const dt=prompt('Date & time (YYYY-MM-DDTHH:MM):','');if(!dt)return;
     const n=prompt('Note:','');
     const id=schedules.length?Math.max(...schedules.map(s=>s.id))+1:1;
     schedules.push({id,customer:c,datetime:dt,note:n,alarm:false});
@@ -625,9 +545,7 @@
     alert(count>0?`🔔 ${count} alarm(s) triggered!`:'No new alarms.');
   });
 
-  // ─────────────────────────────────────────────
-  //  REPORTS
-  // ─────────────────────────────────────────────
+  // REPORTS
   function generateReport(type){
     const log=JSON.parse(localStorage.getItem('wcLog')||'[]');
     const now=new Date();let filtered=[];
@@ -645,29 +563,26 @@
   $('repMonthly').addEventListener('click',()=>generateReport('monthly'));
   $('repYearly').addEventListener('click',()=>generateReport('yearly'));
 
-  // ─────────────────────────────────────────────
-  //  SUMMARY
-  // ─────────────────────────────────────────────
+  // SUMMARY
   $('sbSummary').addEventListener('click',()=>{
     const total=calcGrand();
     const mat=calcMaterials();
     const lab=calcLabour();
-    alert(`📋 SUMMARY\nProduct: ${currentProduct.toUpperCase()}\nCustomer: ${custName.value||'—'}\nMaterials: ${fmt(mat)}\nLabour: ${fmt(lab)}\nGrand total: ${fmt(total)}`);
+    alert(`SUMMARY\nProduct: ${currentProduct.toUpperCase()}\nCustomer: ${custName.value||'—'}\nMaterials: ${fmt(mat)}\nLabour: ${fmt(lab)}\nGrand total: ${fmt(total)}`);
   });
 
-  // ─────────────────────────────────────────────
-  //  PDF
-  // ─────────────────────────────────────────────
+  // PDF
   function getPdfHtml(){
     const total=calcGrand();
     const names={bed:'Bed',wardrobe:'Wardrobe',china:'China Cabinet'};
     const matRows=data[currentProduct].materials.map(m=>{
-      const area=areaM2(m.w,m.l,m.pieces);
-      return `<tr><td>${m.name}</td><td>${m.w}</td><td>${m.l}</td><td>${m.h}</td><td>${m.pieces}</td><td>${area.toFixed(2)}</td><td>${m.rate}</td><td>${fmt(area*m.rate)}</td></tr>`;
+      const area=areaM2(m.w,m.l,m.q);
+      const lineTotal=(area*(m.price||0))+(m.transport||0)+(m.load||0);
+      return `<tr><td>${m.name||''}</td><td>${m.w||0}</td><td>${m.l||0}</td><td>${m.q||0}</td><td>${area.toFixed(2)}</td><td>${m.price||0}</td><td>${m.transport||0}</td><td>${m.load||0}</td><td>${fmt(lineTotal)}</td></tr>`;
     }).join('');
     const labRows=data[currentProduct].labour.map(l=>{
-      const area=areaM2(l.w,l.l,l.pieces);
-      return `<tr><td>${l.task}</td><td>${l.w}</td><td>${l.l}</td><td>${l.pieces}</td><td>${area.toFixed(2)}</td><td>${l.rate}</td><td>${fmt(area*l.rate)}</td></tr>`;
+      const area=areaM2(l.w,l.l,l.q);
+      return `<tr><td>${l.task||''}</td><td>${l.w||0}</td><td>${l.l||0}</td><td>${l.q||0}</td><td>${area.toFixed(2)}</td><td>${l.rate||0}</td><td>${fmt(area*(l.rate||0))}</td></tr>`;
     }).join('');
     return `
       <div style="font-family:'Segoe UI',Arial,sans-serif;padding:30px;max-width:900px">
@@ -676,13 +591,13 @@
         <p><strong>Date:</strong> ${new Date().toLocaleString()}</p>
         <hr style="border:1px solid #e2e8f1">
         <h3>Materials BOQ</h3>
-        <table style="width:100%;border-collapse:collapse;font-size:.9rem">
-          <thead><tr><th>Name</th><th>W(mm)</th><th>L(mm)</th><th>H(mm)</th><th>Pcs</th><th>Area m²</th><th>Rate</th><th>Total</th></tr></thead>
+        <table style="width:100%;border-collapse:collapse;font-size:.85rem">
+          <thead><tr><th>Name</th><th>W(m)</th><th>L(m)</th><th>Qty</th><th>Area m²</th><th>Price</th><th>Transp</th><th>Load</th><th>Total</th></tr></thead>
           <tbody>${matRows}</tbody>
         </table>
         <h3 style="margin-top:18px">Labour BOQ</h3>
-        <table style="width:100%;border-collapse:collapse;font-size:.9rem">
-          <thead><tr><th>Task</th><th>W(mm)</th><th>L(mm)</th><th>Pcs</th><th>Area m²</th><th>Rate</th><th>Total</th></tr></thead>
+        <table style="width:100%;border-collapse:collapse;font-size:.85rem">
+          <thead><tr><th>Task</th><th>W(m)</th><th>L(m)</th><th>Qty</th><th>Area m²</th><th>Rate</th><th>Total</th></tr></thead>
           <tbody>${labRows}</tbody>
         </table>
         <h2 style="margin-top:26px;color:#d98c3f">Grand Total: ${fmt(total)}</h2>
@@ -695,9 +610,7 @@
     html2pdf().set({margin:0.5,filename:`woodcraft-${currentProduct}-${Date.now()}.pdf`,image:{type:'jpeg',quality:.98},html2canvas:{scale:2},jsPDF:{unit:'in',format:'a4',orientation:'portrait'}}).from(getPdfHtml()).save();
   });
 
-  // ─────────────────────────────────────────────
-  //  INIT
-  // ─────────────────────────────────────────────
+  // INIT
   renderMaterials();
   renderLabour();
   renderSchedules();
