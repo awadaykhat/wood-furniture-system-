@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WoodCraft ET · Editable Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#eef2f8; --card:#fff; --nav:#101b26; --nav-light:#1a2a3a;
+      --text:#1e2b3c; --muted:#6b7a90; --border:#e2e8f1; --radius:18px;
+      --bed:#1f8a8a; --bed-soft:#e3f6f6;
+      --wardrobe:#6c3fa0; --wardrobe-soft:#f0e6fa;
+      --china:#d98c3f; --china-soft:#fdf1e4;
+      --danger:#c0392b; --success:#1e8449; --accent:#d98c3f;
+    }
+    body{font-family:'Segoe UI',Roboto,system-ui,sans-serif;background:var(--bg);color:var(--text);height:100vh;overflow:hidden}
+    .app{display:flex;height:100vh;width:100vw}
+
+    /* ── SIDEBAR ── */
+    .sidebar{width:270px;min-width:270px;background:var(--nav);color:#e4edf7;display:flex;flex-direction:column;padding:18px 14px;gap:16px;overflow-y:auto;border-right:3px solid var(--accent);z-index:20}
+    .sidebar::-webkit-scrollbar{width:5px}.sidebar::-webkit-scrollbar-thumb{background:var(--accent);border-radius:10px}
+    .logo{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid #253a4f}
+    .logo .mark{width:42px;height:42px;border-radius:12px;background:var(--accent);display:grid;place-items:center;font-size:1.4rem;color:#fff}
+    .logo h1{font-size:1.15rem;font-weight:800}.logo small{font-size:.65rem;opacity:.65;display:block}
+    .side-label{font-size:.65rem;text-transform:uppercase;letter-spacing:1px;opacity:.5;font-weight:700;padding-left:4px}
+    .item-list{display:flex;flex-direction:column;gap:7px}
+    .item-btn{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:13px;background:var(--nav-light);border:none;border-left:4px solid transparent;color:#d8e3f0;cursor:pointer;transition:.2s;text-align:left;font-family:inherit}
+    .item-btn:hover{background:#253a4f}
+    .item-btn.active{background:#2a3f57}
+    .item-btn.bed.active{border-left-color:var(--bed)}
+    .item-btn.wardrobe.active{border-left-color:var(--wardrobe)}
+    .item-btn.china.active{border-left-color:var(--china)}
+    .item-btn .ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:1rem}
+    .item-btn.bed .ico{background:rgba(31,138,138,.2);color:#6fd6d6}
+    .item-btn.wardrobe .ico{background:rgba(108,63,160,.25);color:#c29df5}
+    .item-btn.china .ico{background:rgba(217,140,63,.2);color:#f2b06c}
+    .item-btn .txt h4{font-size:.9rem;font-weight:700}
+    .item-btn .txt p{font-size:.68rem;opacity:.6}
+    .side-stat{background:var(--nav-light);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+    .side-stat .l{font-size:.68rem;opacity:.6;text-transform:uppercase}
+    .side-stat .v{font-size:1.05rem;font-weight:800;color:var(--accent)}
+
+    /* ── MAIN ── */
+    .main{flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+    .white-board{background:#fff;border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+    .white-board .wb-title{font-size:.75rem;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:.6px;margin-right:6px}
+    .wb-card{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:30px;border:2px solid transparent;cursor:pointer;transition:.2s;font-weight:600;font-size:.82rem;background:#f4f7fb;color:var(--text)}
+    .wb-card .dot{width:12px;height:12px;border-radius:50%}
+    .wb-card.bed{border-color:var(--bed)}.wb-card.bed .dot{background:var(--bed)}
+    .wb-card.bed.active{background:var(--bed-soft);box-shadow:0 0 0 2px var(--bed)}
+    .wb-card.wardrobe{border-color:var(--wardrobe)}.wb-card.wardrobe .dot{background:var(--wardrobe)}
+    .wb-card.wardrobe.active{background:var(--wardrobe-soft);box-shadow:0 0 0 2px var(--wardrobe)}
+    .wb-card.china{border-color:var(--china)}.wb-card.china .dot{background:var(--china)}
+    .wb-card.china.active{background:var(--china-soft);box-shadow:0 0 0 2px var(--china)}
+
+    .status-bar{background:#f8fafd;border-bottom:1px solid var(--border);padding:10px 22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .status-bar .sb-title{font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-right:6px}
+    .status-bar .sb-info{margin-left:auto;font-size:.75rem;color:var(--muted)}
+
+    .btn{padding:8px 14px;border-radius:30px;border:1px solid var(--border);background:#fff;color:var(--text);font-weight:600;font-size:.78rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s;font-family:inherit}
+    .btn:hover{background:#f2f6fc}
+    .btn-accent{background:var(--accent);border-color:var(--accent);color:#fff}
+    .btn-accent:hover{background:#b5722c}
+    .btn-success{background:var(--success);border-color:var(--success);color:#fff}
+    .btn-success:hover{background:#166d3a}
+    .btn-danger{background:var(--danger);border-color:var(--danger);color:#fff}
+    .btn-danger:hover{background:#a02e22}
+    .btn-teal{background:var(--bed);border-color:var(--bed);color:#fff}
+    .btn-purple{background:var(--wardrobe);border-color:var(--wardrobe);color:#fff}
+    .btn-sm{padding:5px 11px;font-size:.72rem}
+
+    .content{flex:1;overflow-y:auto;padding:18px 22px 40px;display:flex;flex-direction:column;gap:16px}
+    .content::-webkit-scrollbar{width:7px}.content::-webkit-scrollbar-thumb{background:#b8c7dc;border-radius:10px}
+
+    .card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);box-shadow:0 5px 18px rgba(0,0,0,.04);padding:18px 20px}
+    .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+    .card-head h3{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:7px}
+
+    .form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:11px;margin-bottom:12px}
+    .field{display:flex;flex-direction:column;gap:3px}
+    .field label{font-size:.68rem;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:.3px}
+    .field input,.field select{padding:8px 10px;border-radius:10px;border:1px solid #cfdae8;font-size:.85rem;font-family:inherit;background:#fff}
+    .field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(217,140,63,.15)}
+
+    /* ── EDITABLE TABLE ROWS ── */
+    .mat-table{width:100%;border-collapse:collapse;font-size:.8rem}
+    .mat-table th{background:#f7f9fc;padding:8px 6px;text-align:left;font-weight:700;border-bottom:2px solid var(--border);white-space:nowrap}
+    .mat-table td{padding:5px 4px;border-bottom:1px solid var(--border);vertical-align:middle}
+    .mat-table input{width:100%;padding:5px 6px;border-radius:7px;border:1px solid #cfdae8;font-size:.78rem;font-family:inherit;min-width:60px}
+    .mat-table input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px rgba(217,140,63,.15)}
+    .mat-table input.num{text-align:right}
+    .mat-table .row-total{font-weight:700;color:var(--accent);white-space:nowrap;text-align:right;padding-right:8px}
+    .mat-table .del-btn{background:var(--danger);border:none;color:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;display:grid;place-items:center;font-size:.7rem}
+    .mat-table .del-btn:hover{background:#a02e22}
+
+    .subtotal-row{display:flex;justify-content:space-between;align-items:center;background:#f4f8ff;padding:9px 13px;border-radius:11px;margin-top:7px;border-left:4px solid var(--accent);flex-wrap:wrap;gap:8px}
+    .subtotal-row .sl{font-weight:700;font-size:.85rem}
+    .subtotal-row .sv{font-weight:800;color:var(--accent);font-size:.95rem}
+
+    .grand-total{background:linear-gradient(135deg,#fff8ef,#fdf1e4);padding:14px 18px;border-radius:13px;display:flex;justify-content:space-between;align-items:center;margin-top:10px;border:1px solid #f2d9b8;flex-wrap:wrap;gap:10px}
+    .grand-total .gl{font-weight:800;font-size:1rem}
+    .grand-total .gv{font-size:1.6rem;font-weight:800;color:var(--accent)}
+
+    .converter-box{display:grid;grid-template-columns:1fr auto 1fr auto;gap:10px;align-items:end;background:#f8fbff;padding:14px;border-radius:14px;border:1px dashed #cfdae8}
+    .converter-result{font-size:1.2rem;font-weight:800;color:var(--accent);padding:6px 12px;background:#fff;border-radius:10px;border:1px solid var(--border);min-width:110px;text-align:center}
+
+    .muted{color:var(--muted);font-size:.75rem}
+    .flex-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .mt-2{margin-top:12px}
+
+    .schedule-item{display:flex;justify-content:space-between;align-items:center;background:#f9fbfd;padding:9px 13px;border-radius:11px;margin-bottom:5px;border:1px solid #e6ecf4;flex-wrap:wrap;gap:8px}
+    .alarm{background:#ffe9e9;border-left:4px solid var(--danger);animation:pulse 1.5s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.75}}
+    .badge{background:var(--accent);color:#fff;padding:2px 8px;border-radius:30px;font-size:.65rem;font-weight:700}
+    .badge-alarm{background:var(--danger)}
+    .report-summary{display:flex;gap:16px;flex-wrap:wrap;background:#f4f8ff;padding:11px 15px;border-radius:11px;margin-top:8px}
+    .report-summary span{font-weight:800;color:var(--accent)}
+
+    @media(max-width:900px){.sidebar{width:220px;min-width:220px;padding:12px 9px}.content{padding:12px}}
+    @media(max-width:700px){body{overflow:auto}.app{flex-direction:column;height:auto}.sidebar{width:100%;min-width:unset;height:auto;flex-direction:row;flex-wrap:wrap;border-right:none;border-bottom:3px solid var(--accent)}.logo{width:100%}.item-btn{flex:1 1 130px}.main{height:auto}}
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="mark"><i class="fas fa-tree"></i></div>
+      <div><h1>WoodCraft<span style="color:var(--accent)">ET</span></h1><small>Ethiopian Furniture · ETB</small></div>
+    </div>
+    <div class="side-label"><i class="fas fa-list"></i> Products</div>
+    <div class="item-list">
+      <button class="item-btn bed active" data-product="bed"><div class="ico"><i class="fas fa-bed"></i></div><div class="txt"><h4>Bed</h4><p>Custom frame · MDF</p></div></button>
+      <button class="item-btn wardrobe" data-product="wardrobe"><div class="ico"><i class="fas fa-door-open"></i></div><div class="txt"><h4>Wardrobe</h4><p>6-door · Shelving</p></div></button>
+      <button class="item-btn china" data-product="china"><div class="ico"><i class="fas fa-utensils"></i></div><div class="txt"><h4>Shelving Cabinet</h4><p>Glass · Gold trim</p></div></button>
+    </div>
+    <div class="side-label"><i class="fas fa-chart-line"></i> Live stats</div>
+    <div class="side-stat"><span class="l">Projects</span><span class="v" id="statProjects">0</span></div>
+    <div class="side-stat"><span class="l">Total value</span><span class="v" id="statValue">ETB 0</span></div>
+    <div class="side-stat"><span class="l">Alarms</span><span class="v" id="statAlarms">0</span></div>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <div class="main">
+    <!-- WHITE BOARD -->
+    <div class="white-board">
+      <span class="wb-title"><i class="fas fa-hand-pointer"></i> Select item</span>
+      <div class="wb-card bed active" data-product="bed"><span class="dot"></span> Bed</div>
+      <div class="wb-card wardrobe" data-product="wardrobe"><span class="dot"></span> Wardrobe</div>
+      <div class="wb-card china" data-product="china"><span class="dot"></span> China Cabinet</div>
+    </div>
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+      <span class="sb-title"><i class="fas fa-bolt"></i> Actions</span>
+      <button class="btn btn-sm btn-accent" id="sbCalc"><i class="fas fa-calculator"></i> Calculate</button>
+      <button class="btn btn-sm btn-success" id="sbViewPdf"><i class="fas fa-file-pdf"></i> View PDF</button>
+      <button class="btn btn-sm btn-success" id="sbDownloadPdf"><i class="fas fa-download"></i> Download PDF</button>
+      <button class="btn btn-sm" id="sbSummary"><i class="fas fa-list-alt"></i> Summary</button>
+      <span class="sb-info" id="sbInfo">—</span>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- UNIT CONVERTER -->
+      <div class="card">
+        <div class="card-head"><h3><i class="fas fa-exchange-alt"></i> Unit Converter</h3><span class="muted">mm ⇄ cm ⇄ m ⇄ inch</span></div>
+        <div class="converter-box">
+          <div class="field"><label>Value</label><input type="number" id="convValue" value="1800" step="0.01"></div>
+          <div class="field"><label>From</label><select id="convFrom"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">inch</option></select></div>
+          <div class="field"><label>To</label><select id="convTo"><option value="cm">cm</option><option value="mm">mm</option><option value="m">m</option><option value="in">inch</option></select></div>
+          <div class="converter-result" id="convResult">180 cm</div>
+        </div>
+        <div class="flex-row mt-2">
+          <button class="btn btn-sm btn-accent" id="convBtn"><i class="fas fa-calculator"></i> Convert</button>
+          <button class="btn btn-sm" id="convSwap"><i class="fas fa-retweet"></i> Swap</button>
+        </div>
+      </div>
+
+      <!-- GLOBAL RATES -->
+      <div class="card">
+        <div class="card-head"><h3><i class="fas fa-cog"></i> Rates (editable · ETB)</h3><button class="btn btn-sm" id="resetRatesBtn"><i class="fas fa-undo-alt"></i> Reset</button></div>
+        <div class="form-grid">
+          <div class="field"><label>Paint / m²</label><input type="number" id="ratePaint" value="320" step="10"></div>
+          <div class="field"><label>Hardware (fixed)</label><input type="number" id="rateHardware" value="850" step="50"></div>
+          <div class="field"><label>Overhead %</label><input type="number" id="rateOverhead" value="12" step="1"></div>
+          <div class="field"><label>Profit %</label><input type="number" id="rateProfit" value="18" step="1"></div>
+        </div>
+      </div>
+
+      <!-- CUSTOMER -->
+      <div class="card">
+        <div class="card-head"><h3><i class="fas fa-user"></i> Customer</h3></div>
+        <div class="form-grid">
+          <div class="field"><label>Customer name</label><input type="text" id="custName" value="Name  of Customer"></div>
+          <div class="field"><label>Quantity</label><input type="number" id="qty" value="1" min="1" step="1"></div>
+        </div>
+      </div>
+
+      <!-- MATERIALS BOQ -->
+      <div class="card">
+        <div class="card-head">
+          <h3><i class="fas fa-layer-group"></i> Materials BOQ <span class="muted" style="font-weight:400">— fully editable</span></h3>
+          <div class="flex-row">
+            <button class="btn btn-sm btn-accent" id="addMaterialBtn"><i class="fas fa-plus"></i> Add material</button>
+            <button class="btn btn-sm btn-teal" id="calcMaterialsBtn"><i class="fas fa-calculator"></i> Calculate materials</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="mat-table" id="matTable">
+            <thead>
+              <tr>
+                <th style="min-width:150px">Material name</th>
+                <th>Width (mm)</th>
+                <th>Length (mm)</th>
+                <th>Height/thk (mm)</th>
+                <th>Pieces</th>
+                <th>Area (m²)</th>
+                <th>Rate (ETB/m²)</th>
+                <th>Total (ETB)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="matBody"></tbody>
+          </table>
+        </div>
+        <div class="subtotal-row"><span class="sl"><i class="fas fa-coins"></i> Material subtotal</span><span class="sv" id="materialSubtotal">ETB 0.00</span></div>
+        <p class="muted mt-2"><i class="fas fa-info-circle"></i> Area formula: (Width × Length) ÷ 1,000,000 × Pieces. Height is for reference (thickness).</p>
+      </div>
+
+      <!-- LABOUR BOQ -->
+      <div class="card">
+        <div class="card-head">
+          <h3><i class="fas fa-hard-hat"></i> Labour BOQ <span class="muted" style="font-weight:400">— fully editable</span></h3>
+          <div class="flex-row">
+            <button class="btn btn-sm btn-accent" id="addLabourBtn"><i class="fas fa-plus"></i> Add labour</button>
+            <button class="btn btn-sm btn-teal" id="calcLabourBtn"><i class="fas fa-calculator"></i> Calculate labour</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="mat-table" id="labTable">
+            <thead>
+              <tr>
+                <th style="min-width:150px">Labour task / design</th>
+                <th>Width (mm)</th>
+                <th>Length (mm)</th>
+                <th>Pieces</th>
+                <th>Area (m²)</th>
+                <th>Rate (ETB/m²)</th>
+                <th>Total (ETB)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="labBody"></tbody>
+          </table>
+        </div>
+        <div class="subtotal-row"><span class="sl"><i class="fas fa-coins"></i> Labour subtotal</span><span class="sv" id="labourSubtotal">ETB 0.00</span></div>
+        <p class="muted mt-2"><i class="fas fa-info-circle"></i> Area formula: (Width × Length) ÷ 1,000,000 × Pieces. Labour is paid by square metre of design created.</p>
+      </div>
+
+      <!-- GRAND TOTAL -->
+      <div class="card">
+        <div class="card-head"><h3><i class="fas fa-file-invoice-dollar"></i> Grand Total</h3><button class="btn btn-accent" id="calcGrandBtn"><i class="fas fa-calculator"></i> Calculate everything</button></div>
+        <div class="grand-total"><span class="gl"><i class="fas fa-coins"></i> Total estimate</span><span class="gv" id="grandTotal">ETB 0.00</span></div>
+        <div id="grandBreakdown" class="muted mt-2"></div>
+      </div>
+
+      <!-- SCHEDULE -->
+      <div class="card">
+        <div class="card-head"><h3><i class="fas fa-calendar-alt"></i> Customer Schedule & Alarm</h3><div class="flex-row"><button class="btn btn-sm btn-accent" id="addScheduleBtn"><i class="fas fa-plus"></i> Add</button><button class="btn btn-sm" id="checkAlarmsBtn"><i class="fas fa-bell"></i> Check</button></div></div>
+        <div id="scheduleContainer"></div>
+      </div>
+
+      <!-- REPORTS -->
+      <div class="card">
+        <div class="card-head"><h3><i class="fas fa-chart-bar"></i> Reports</h3><div class="flex-row"><button class="btn btn-sm" id="repDaily"><i class="fas fa-calendar-day"></i> Daily</button><button class="btn btn-sm" id="repMonthly"><i class="fas fa-calendar-alt"></i> Monthly</button><button class="btn btn-sm" id="repYearly"><i class="fas fa-calendar"></i> Yearly</button></div></div>
+        <div id="reportContainer"><p class="muted">Choose a report period.</p></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ─────────────────────────────────────────────
+  //  STATE
+  // ─────────────────────────────────────────────
+  let currentProduct='bed';
+
+  const DEFAULT_DATA={
+    bed:{
+      materials:[
+        {name:'MDF 18mm headboard',w:1900,l:1200,h:18,pieces:1,rate:1450},
+        {name:'MDF 18mm footboard',w:1900,l:450,h:18,pieces:1,rate:1450},
+        {name:'MDF 18mm side panel',w:2100,l:300,h:18,pieces:2,rate:1450},
+        {name:'MDF 12mm decorative',w:1800,l:850,h:12,pieces:1,rate:1050},
+        {name:'MDF 6mm rear cover',w:1900,l:1200,h:6,pieces:1,rate:780},
+        {name:'Timber 50×150 main frame',w:2100,l:150,h:50,pieces:2,rate:620},
+        {name:'Timber 50×100 central beam',w:2100,l:100,h:50,pieces:1,rate:420},
+        {name:'Timber 75×75 legs',w:300,l:75,h:75,pieces:4,rate:380}
+      ],
+      labour:[
+        {task:'Cutting & assembly',w:1900,l:2100,pieces:1,rate:180},
+        {task:'Sanding & finishing',w:1900,l:1200,pieces:1,rate:180},
+        {task:'Painting / varnish',w:1900,l:1200,pieces:1,rate:180}
+      ]
+    },
+    wardrobe:{
+      materials:[
+        {name:'MDF 18mm carcass side',w:2200,l:600,h:18,pieces:2,rate:1450},
+        {name:'MDF 18mm carcass top/bottom',w:2400,l:600,h:18,pieces:2,rate:1450},
+        {name:'MDF 18mm door',w:2160,l:790,h:18,pieces:6,rate:1450},
+        {name:'MDF 18mm shelf',w:770,l:550,h:18,pieces:6,rate:1450},
+        {name:'MDF 12mm drawer side',w:450,l:150,h:12,pieces:6,rate:1050},
+        {name:'MDF 6mm back panel',w:2400,l:2200,h:6,pieces:1,rate:780}
+      ],
+      labour:[
+        {task:'Carcass cutting & assembly',w:2400,l:2200,pieces:1,rate:180},
+        {task:'Door fabrication & fitting',w:2160,l:790,pieces:6,rate:180},
+        {task:'Drawer assembly',w:770,l:200,pieces:3,rate:180},
+        {task:'Sanding & painting',w:2400,l:2200,pieces:1,rate:180}
+      ]
+    },
+    china:{
+      materials:[
+        {name:'MDF 18mm carcass',w:2400,l:500,h:18,pieces:2,rate:1450},
+        {name:'MDF 18mm top/bottom',w:2400,l:500,h:18,pieces:2,rate:1450},
+        {name:'MDF 12mm decorative',w:2400,l:300,h:12,pieces:2,rate:1050},
+        {name:'MDF 6mm back panel',w:2400,l:2200,h:6,pieces:1,rate:780},
+        {name:'Clear glass 5mm',w:2400,l:600,h:5,pieces:4,rate:1200},
+        {name:'Gold decorative trim',w:2400,l:50,h:20,pieces:4,rate:320}
+      ],
+      labour:[
+        {task:'Carcass cutting & assembly',w:2400,l:2200,pieces:1,rate:180},
+        {task:'Glass door fitting',w:2400,l:600,pieces:4,rate:180},
+        {task:'Gold trim & applique',w:2400,l:300,pieces:1,rate:180},
+        {task:'Sanding & high-gloss painting',w:2400,l:2200,pieces:1,rate:180}
+      ]
+    }
+  };
+
+  // Load saved data
+  let data=JSON.parse(localStorage.getItem('wcData')||'null')||DEFAULT_DATA;
+
+  // ─────────────────────────────────────────────
+  //  DOM
+  // ─────────────────────────────────────────────
+  const $=id=>document.getElementById(id);
+  const matBody=$('matBody');
+  const labBody=$('labBody');
+  const materialSubtotal=$('materialSubtotal');
+  const labourSubtotal=$('labourSubtotal');
+  const grandTotal=$('grandTotal');
+  const grandBreakdown=$('grandBreakdown');
+  const sbInfo=$('sbInfo');
+  const custName=$('custName');
+  const qty=$('qty');
+  const ratePaint=$('ratePaint');
+  const rateHardware=$('rateHardware');
+  const rateOverhead=$('rateOverhead');
+  const rateProfit=$('rateProfit');
+  const scheduleContainer=$('scheduleContainer');
+  const reportContainer=$('reportContainer');
+
+  const fmt=n=>'ETB '+Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  const areaM2=(w,l,pieces)=>((w||0)/1000)*((l||0)/1000)*(pieces||1);
+
+  function persist(){localStorage.setItem('wcData',JSON.stringify(data));}
+
+  // ─────────────────────────────────────────────
+  //  UNIT CONVERTER
+  // ─────────────────────────────────────────────
+  const convValue=$('convValue'),convFrom=$('convFrom'),convTo=$('convTo'),convResult=$('convResult');
+  const TO_MM={mm:1,cm:10,m:1000,in:25.4};
+  function convertUnit(){
+    const v=parseFloat(convValue.value)||0;
+    const res=(v*TO_MM[convFrom.value])/TO_MM[convTo.value];
+    convResult.textContent=res.toFixed(2)+' '+convTo.value;
+  }
+  $('convBtn').addEventListener('click',convertUnit);
+  $('convSwap').addEventListener('click',()=>{const a=convFrom.value;convFrom.value=convTo.value;convTo.value=a;convertUnit();});
+  convValue.addEventListener('input',convertUnit);
+  convFrom.addEventListener('change',convertUnit);
+  convTo.addEventListener('change',convertUnit);
+
+  // ─────────────────────────────────────────────
+  //  MATERIALS TABLE
+  // ─────────────────────────────────────────────
+  function renderMaterials(){
+    matBody.innerHTML='';
+    data[currentProduct].materials.forEach((m,i)=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML=`
+        <td><input type="text" value="${m.name}" data-i="${i}" data-f="name"></td>
+        <td><input type="number" class="num" value="${m.w}" data-i="${i}" data-f="w" step="1"></td>
+        <td><input type="number" class="num" value="${m.l}" data-i="${i}" data-f="l" step="1"></td>
+        <td><input type="number" class="num" value="${m.h}" data-i="${i}" data-f="h" step="1"></td>
+        <td><input type="number" class="num" value="${m.pieces}" data-i="${i}" data-f="pieces" step="1" min="1"></td>
+        <td class="row-total" data-area="${i}">0.00</td>
+        <td><input type="number" class="num" value="${m.rate}" data-i="${i}" data-f="rate" step="10"></td>
+        <td class="row-total" data-total="${i}">0.00</td>
+        <td><button class="del-btn" data-del-mat="${i}"><i class="fas fa-trash"></i></button></td>
+      `;
+      matBody.appendChild(tr);
+    });
+    // Events
+    matBody.querySelectorAll('input').forEach(inp=>{
+      inp.addEventListener('input',()=>{
+        const i=+inp.dataset.i,f=inp.dataset.f;
+        const val=inp.type==='number'?parseFloat(inp.value)||0:inp.value;
+        data[currentProduct].materials[i][f]=val;
+        persist();
+        calcMaterials();
+      });
+    });
+    matBody.querySelectorAll('[data-del-mat]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        data[currentProduct].materials.splice(+btn.dataset.delMat,1);
+        persist();renderMaterials();calcMaterials();calcGrand();
+      });
+    });
+    calcMaterials();
+  }
+
+  function calcMaterials(){
+    let total=0;
+    data[currentProduct].materials.forEach((m,i)=>{
+      const area=areaM2(m.w,m.l,m.pieces);
+      const lineTotal=area*(m.rate||0);
+      total+=lineTotal;
+      const areaCell=matBody.querySelector(`[data-area="${i}"]`);
+      const totalCell=matBody.querySelector(`[data-total="${i}"]`);
+      if(areaCell)areaCell.textContent=area.toFixed(2);
+      if(totalCell)totalCell.textContent=fmt(lineTotal);
+    });
+    materialSubtotal.textContent=fmt(total);
+    return total;
+  }
+
+  $('addMaterialBtn').addEventListener('click',()=>{
+    data[currentProduct].materials.push({name:'New material',w:1000,l:1000,h:18,pieces:1,rate:1000});
+    persist();renderMaterials();calcMaterials();calcGrand();
+  });
+  $('calcMaterialsBtn').addEventListener('click',()=>{calcMaterials();calcGrand();});
+
+  // ─────────────────────────────────────────────
+  //  LABOUR TABLE
+  // ─────────────────────────────────────────────
+  function renderLabour(){
+    labBody.innerHTML='';
+    data[currentProduct].labour.forEach((l,i)=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML=`
+        <td><input type="text" value="${l.task}" data-i="${i}" data-f="task"></td>
+        <td><input type="number" class="num" value="${l.w}" data-i="${i}" data-f="w" step="1"></td>
+        <td><input type="number" class="num" value="${l.l}" data-i="${i}" data-f="l" step="1"></td>
+        <td><input type="number" class="num" value="${l.pieces}" data-i="${i}" data-f="pieces" step="1" min="1"></td>
+        <td class="row-total" data-larea="${i}">0.00</td>
+        <td><input type="number" class="num" value="${l.rate}" data-i="${i}" data-f="rate" step="10"></td>
+        <td class="row-total" data-ltotal="${i}">0.00</td>
+        <td><button class="del-btn" data-del-lab="${i}"><i class="fas fa-trash"></i></button></td>
+      `;
+      labBody.appendChild(tr);
+    });
+    labBody.querySelectorAll('input').forEach(inp=>{
+      inp.addEventListener('input',()=>{
+        const i=+inp.dataset.i,f=inp.dataset.f;
+        const val=inp.type==='number'?parseFloat(inp.value)||0:inp.value;
+        data[currentProduct].labour[i][f]=val;
+        persist();
+        calcLabour();
+      });
+    });
+    labBody.querySelectorAll('[data-del-lab]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        data[currentProduct].labour.splice(+btn.dataset.delLab,1);
+        persist();renderLabour();calcLabour();calcGrand();
+      });
+    });
+    calcLabour();
+  }
+
+  function calcLabour(){
+    let total=0;
+    data[currentProduct].labour.forEach((l,i)=>{
+      const area=areaM2(l.w,l.l,l.pieces);
+      const lineTotal=area*(l.rate||0);
+      total+=lineTotal;
+      const aCell=labBody.querySelector(`[data-larea="${i}"]`);
+      const tCell=labBody.querySelector(`[data-ltotal="${i}"]`);
+      if(aCell)aCell.textContent=area.toFixed(2);
+      if(tCell)tCell.textContent=fmt(lineTotal);
+    });
+    labourSubtotal.textContent=fmt(total);
+    return total;
+  }
+
+  $('addLabourBtn').addEventListener('click',()=>{
+    data[currentProduct].labour.push({task:'New task',w:1000,l:1000,pieces:1,rate:180});
+    persist();renderLabour();calcLabour();calcGrand();
+  });
+  $('calcLabourBtn').addEventListener('click',()=>{calcLabour();calcGrand();});
+
+  // ─────────────────────────────────────────────
+  //  GRAND TOTAL
+  // ─────────────────────────────────────────────
+  function calcGrand(){
+    const matTotal=calcMaterials();
+    const labTotal=calcLabour();
+    const paint=parseFloat(ratePaint.value)||0;
+    const hardware=parseFloat(rateHardware.value)||0;
+    const q=parseFloat(qty.value)||1;
+
+    // Total panel area from materials
+    let totalArea=0;
+    data[currentProduct].materials.forEach(m=>{totalArea+=areaM2(m.w,m.l,m.pieces);});
+    const paintCost=totalArea*paint*q;
+    const subtotal=(matTotal+labTotal+hardware+paintCost)*q;
+    const ohPct=parseFloat(rateOverhead.value)||0;
+    const prPct=parseFloat(rateProfit.value)||0;
+    const overhead=subtotal*(ohPct/100);
+    const profit=(subtotal+overhead)*(prPct/100);
+    const total=subtotal+overhead+profit;
+
+    grandTotal.textContent=fmt(total);
+    grandBreakdown.innerHTML=`
+      Materials: ${fmt(matTotal*q)} · Labour: ${fmt(labTotal*q)} · 
+      Paint: ${fmt(paintCost)} · Hardware: ${fmt(hardware*q)} · 
+      Overhead: ${fmt(overhead)} · Profit: ${fmt(profit)} · Qty: ${q}
+    `;
+    sbInfo.textContent=`Last calc: ${fmt(total)} · ${currentProduct.toUpperCase()}`;
+
+    // Save log
+    const log=JSON.parse(localStorage.getItem('wcLog')||'[]');
+    log.push({date:new Date().toISOString(),customer:custName.value||'Unnamed',product:currentProduct,total,qty:q});
+    localStorage.setItem('wcLog',JSON.stringify(log));
+    updateStats();
+    return total;
+  }
+
+  $('calcGrandBtn').addEventListener('click',calcGrand);
+  $('sbCalc').addEventListener('click',calcGrand);
+
+  // ─────────────────────────────────────────────
+  //  PRODUCT SWITCHING
+  // ─────────────────────────────────────────────
+  function setProduct(p){
+    currentProduct=p;
+    document.querySelectorAll('.item-btn').forEach(b=>b.classList.toggle('active',b.dataset.product===p));
+    document.querySelectorAll('.wb-card').forEach(b=>b.classList.toggle('active',b.dataset.product===p));
+    renderMaterials();
+    renderLabour();
+    calcGrand();
+  }
+  document.querySelectorAll('.item-btn').forEach(b=>b.addEventListener('click',()=>setProduct(b.dataset.product)));
+  document.querySelectorAll('.wb-card').forEach(b=>b.addEventListener('click',()=>setProduct(b.dataset.product)));
+
+  // ─────────────────────────────────────────────
+  //  STATS
+  // ─────────────────────────────────────────────
+  function updateStats(){
+    const log=JSON.parse(localStorage.getItem('wcLog')||'[]');
+    $('statProjects').textContent=log.length;
+    const total=log.reduce((s,e)=>s+(e.total||0),0);
+    $('statValue').textContent=fmt(total);
+    const alarms=JSON.parse(localStorage.getItem('wcSchedules')||'[]').filter(s=>new Date()>=new Date(s.datetime)).length;
+    $('statAlarms').textContent=alarms;
+  }
+
+  // ─────────────────────────────────────────────
+  //  RESET RATES
+  // ─────────────────────────────────────────────
+  $('resetRatesBtn').addEventListener('click',()=>{
+    ratePaint.value=320;rateHardware.value=850;rateOverhead.value=12;rateProfit.value=18;
+  });
+
+  // ─────────────────────────────────────────────
+  //  SCHEDULE
+  // ─────────────────────────────────────────────
+  let schedules=JSON.parse(localStorage.getItem('wcSchedules')||'[]');
+  if(schedules.length===0){
+    schedules=[
+      {id:1,customer:'Abebe Kebede',datetime:'2025-04-10T14:30',note:'Bed delivery',alarm:false},
+      {id:2,customer:'Tigist Haile',datetime:'2025-04-12T10:00',note:'Wardrobe measure',alarm:false}
+    ];
+    localStorage.setItem('wcSchedules',JSON.stringify(schedules));
+  }
+  function saveSchedules(){localStorage.setItem('wcSchedules',JSON.stringify(schedules));}
+  function renderSchedules(){
+    scheduleContainer.innerHTML='';
+    schedules.forEach(s=>{
+      const due=new Date()>=new Date(s.datetime);
+      if(due&&!s.alarm){s.alarm=true;saveSchedules();}
+      const div=document.createElement('div');
+      div.className='schedule-item'+(due?' alarm':'');
+      div.innerHTML=`
+        <div><span class="cust" style="font-weight:700">${s.customer}</span><span class="dt" style="font-size:.78rem;color:var(--muted)"> · ${new Date(s.datetime).toLocaleString()} ${s.note?'· '+s.note:''}</span></div>
+        <div class="flex-row">${due?'<span class="badge badge-alarm"><i class="fas fa-bell"></i> ALARM</span>':''}<button class="btn btn-sm btn-danger" data-id="${s.id}"><i class="fas fa-trash"></i></button></div>
+      `;
+      div.querySelector('button').addEventListener('click',e=>{
+        schedules=schedules.filter(x=>x.id!==+e.target.closest('button').dataset.id);
+        saveSchedules();renderSchedules();updateStats();
+      });
+      scheduleContainer.appendChild(div);
+    });
+  }
+  $('addScheduleBtn').addEventListener('click',()=>{
+    const c=prompt('Customer name:','New customer');if(!c)return;
+    const dt=prompt('Date & time (YYYY-MM-DDTHH:MM):','2025-04-15T09:00');if(!dt)return;
+    const n=prompt('Note:','');
+    const id=schedules.length?Math.max(...schedules.map(s=>s.id))+1:1;
+    schedules.push({id,customer:c,datetime:dt,note:n,alarm:false});
+    saveSchedules();renderSchedules();updateStats();
+  });
+  $('checkAlarmsBtn').addEventListener('click',()=>{
+    let count=0;
+    schedules.forEach(s=>{if(new Date()>=new Date(s.datetime)&&!s.alarm){s.alarm=true;count++;}});
+    saveSchedules();renderSchedules();updateStats();
+    alert(count>0?`🔔 ${count} alarm(s) triggered!`:'No new alarms.');
+  });
+
+  // ─────────────────────────────────────────────
+  //  REPORTS
+  // ─────────────────────────────────────────────
+  function generateReport(type){
+    const log=JSON.parse(localStorage.getItem('wcLog')||'[]');
+    const now=new Date();let filtered=[];
+    if(type==='daily'){const d=now.toISOString().slice(0,10);filtered=log.filter(e=>e.date.slice(0,10)===d);}
+    else if(type==='monthly'){const m=now.toISOString().slice(0,7);filtered=log.filter(e=>e.date.slice(0,7)===m);}
+    else{const y=now.toISOString().slice(0,4);filtered=log.filter(e=>e.date.slice(0,4)===y);}
+    const total=filtered.reduce((s,e)=>s+(e.total||0),0);
+    const names={bed:'Bed',wardrobe:'Wardrobe',china:'China Cabinet'};
+    reportContainer.innerHTML=`
+      <div class="report-summary"><div><strong>${type.toUpperCase()}</strong> report</div><div>Entries: <span>${filtered.length}</span></div><div>Total: <span>${fmt(total)}</span></div></div>
+      ${filtered.length?`<table style="width:100%;border-collapse:collapse;font-size:.8rem;margin-top:10px"><thead><tr><th>Date</th><th>Customer</th><th>Product</th><th>Total</th></tr></thead><tbody>${filtered.map(e=>`<tr><td>${new Date(e.date).toLocaleString()}</td><td>${e.customer}</td><td>${names[e.product]||e.product}</td><td>${fmt(e.total)}</td></tr>`).join('')}</tbody></table>`:'<p class="muted mt-2">No entries for this period.</p>'}
+    `;
+  }
+  $('repDaily').addEventListener('click',()=>generateReport('daily'));
+  $('repMonthly').addEventListener('click',()=>generateReport('monthly'));
+  $('repYearly').addEventListener('click',()=>generateReport('yearly'));
+
+  // ─────────────────────────────────────────────
+  //  SUMMARY
+  // ─────────────────────────────────────────────
+  $('sbSummary').addEventListener('click',()=>{
+    const total=calcGrand();
+    const mat=calcMaterials();
+    const lab=calcLabour();
+    alert(`📋 SUMMARY\nProduct: ${currentProduct.toUpperCase()}\nCustomer: ${custName.value||'—'}\nMaterials: ${fmt(mat)}\nLabour: ${fmt(lab)}\nGrand total: ${fmt(total)}`);
+  });
+
+  // ─────────────────────────────────────────────
+  //  PDF
+  // ─────────────────────────────────────────────
+  function getPdfHtml(){
+    const total=calcGrand();
+    const names={bed:'Bed',wardrobe:'Wardrobe',china:'China Cabinet'};
+    const matRows=data[currentProduct].materials.map(m=>{
+      const area=areaM2(m.w,m.l,m.pieces);
+      return `<tr><td>${m.name}</td><td>${m.w}</td><td>${m.l}</td><td>${m.h}</td><td>${m.pieces}</td><td>${area.toFixed(2)}</td><td>${m.rate}</td><td>${fmt(area*m.rate)}</td></tr>`;
+    }).join('');
+    const labRows=data[currentProduct].labour.map(l=>{
+      const area=areaM2(l.w,l.l,l.pieces);
+      return `<tr><td>${l.task}</td><td>${l.w}</td><td>${l.l}</td><td>${l.pieces}</td><td>${area.toFixed(2)}</td><td>${l.rate}</td><td>${fmt(area*l.rate)}</td></tr>`;
+    }).join('');
+    return `
+      <div style="font-family:'Segoe UI',Arial,sans-serif;padding:30px;max-width:900px">
+        <h1 style="color:#d98c3f">WoodCraft ET · ${names[currentProduct]} Estimate</h1>
+        <p><strong>Customer:</strong> ${custName.value||'—'} &nbsp; <strong>Quantity:</strong> ${qty.value}</p>
+        <p><strong>Date:</strong> ${new Date().toLocaleString()}</p>
+        <hr style="border:1px solid #e2e8f1">
+        <h3>Materials BOQ</h3>
+        <table style="width:100%;border-collapse:collapse;font-size:.9rem">
+          <thead><tr><th>Name</th><th>W(mm)</th><th>L(mm)</th><th>H(mm)</th><th>Pcs</th><th>Area m²</th><th>Rate</th><th>Total</th></tr></thead>
+          <tbody>${matRows}</tbody>
+        </table>
+        <h3 style="margin-top:18px">Labour BOQ</h3>
+        <table style="width:100%;border-collapse:collapse;font-size:.9rem">
+          <thead><tr><th>Task</th><th>W(mm)</th><th>L(mm)</th><th>Pcs</th><th>Area m²</th><th>Rate</th><th>Total</th></tr></thead>
+          <tbody>${labRows}</tbody>
+        </table>
+        <h2 style="margin-top:26px;color:#d98c3f">Grand Total: ${fmt(total)}</h2>
+        <p style="font-size:.8rem;color:#6b7a90">Generated by WoodCraft ET · All prices in Ethiopian Birr</p>
+      </div>
+    `;
+  }
+  $('sbViewPdf').addEventListener('click',()=>{const w=window.open('','_blank');w.document.write(getPdfHtml());w.document.close();});
+  $('sbDownloadPdf').addEventListener('click',()=>{
+    html2pdf().set({margin:0.5,filename:`woodcraft-${currentProduct}-${Date.now()}.pdf`,image:{type:'jpeg',quality:.98},html2canvas:{scale:2},jsPDF:{unit:'in',format:'a4',orientation:'portrait'}}).from(getPdfHtml()).save();
+  });
+
+  // ─────────────────────────────────────────────
+  //  INIT
+  // ─────────────────────────────────────────────
+  renderMaterials();
+  renderLabour();
+  renderSchedules();
+  updateStats();
+  convertUnit();
+  calcGrand();
+
+  setInterval(()=>{
+    let changed=false;
+    schedules.forEach(s=>{if(new Date()>=new Date(s.datetime)&&!s.alarm){s.alarm=true;changed=true;}});
+    if(changed){saveSchedules();renderSchedules();updateStats();}
+  },30000);
+})();
+</script>
+</body>
+</html>
